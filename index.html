@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Faro del Gusto PIZZERIA | Especiales de Navidad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #0c0908;
+      --bg-elevated: #15100e;
+      --bg-card: #1c1512;
+      --bg-card-hover: #251c18;
+      --gold: #d9b34a;
+      --gold-bright: #f4d47c;
+      --gold-soft: rgba(217, 179, 74, 0.15);
+      --crimson: #9e1b24;
+      --crimson-bright: #c92834;
+      --cream: #f8f4ec;
+      --muted: #c5b9aa;
+      --border: rgba(217, 179, 74, 0.24);
+      --shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(158, 27, 36, 0.24), transparent 46%),
+        radial-gradient(circle at 88% 12%, rgba(217, 179, 74, 0.13), transparent 36%),
+        radial-gradient(circle at 12% 24%, rgba(27, 67, 50, 0.18), transparent 40%),
+        var(--bg-dark);
+      color: var(--cream);
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .garland-top {
+      background: linear-gradient(90deg, #6e1017 0%, var(--crimson) 25%, #163628 50%, var(--crimson) 75%, #6e1017 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 9px 16px;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--gold-bright);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(12, 9, 8, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--cream);
+    }
+
+    .crest-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: #090909;
+      border: 2px solid var(--gold);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .crest-badge svg {
+      width: 32px;
+      height: 32px;
+    }
+
+    .brand-mini-title {
+      font-family: "Cinzel", serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      color: var(--gold-bright);
+      display: block;
+    }
+
+    .brand-mini-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--cream);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-bright);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.16s ease, filter 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #15100d;
+      padding: 10px 16px;
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-crimson {
+      background: linear-gradient(135deg, var(--crimson-bright), var(--crimson));
+      color: var(--cream);
+      padding: 10px 16px;
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--cream);
+      border: 1px solid var(--border);
+      padding: 10px 15px;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold-bright);
+      background: var(--gold-soft);
+    }
+
+    .cart-pill {
+      background: var(--crimson);
+      color: var(--cream);
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .hero {
+      padding: 48px 0 32px;
+    }
+
+    .hero-panel {
+      position: relative;
+      background: linear-gradient(145deg, rgba(28, 21, 18, 0.96), rgba(16, 12, 10, 0.98));
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 34px 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .holiday-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(158, 27, 36, 0.24);
+      border: 1px solid rgba(244, 212, 124, 0.35);
+      color: var(--gold-bright);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    h1.hero-title {
+      font-family: "Cinzel", serif;
+      font-size: clamp(2rem, 4.4vw, 3.2rem);
+      line-height: 1.12;
+      color: var(--cream);
+      margin-bottom: 12px;
+    }
+
+    h1.hero-title span {
+      color: var(--gold-bright);
+    }
+
+    .hero-quote {
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+      color: var(--gold-bright);
+      margin-bottom: 12px;
+    }
+
+    .hero-copy {
+      color: var(--muted);
+      font-size: 0.98rem;
+      max-width: 60ch;
+      margin-bottom: 20px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .ig-showcase {
+      background: rgba(11, 8, 7, 0.82);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 18px;
+      text-align: center;
+    }
+
+    .ig-crest-large {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      margin: 0 auto 12px;
+      background: #080808;
+      border: 2.5px solid var(--gold);
+      display: grid;
+      place-items: center;
+    }
+
+    .ig-crest-large svg {
+      width: 78px;
+      height: 78px;
+    }
+
+    .ig-handle {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--gold-bright);
+      margin-bottom: 4px;
+    }
+
+    .ig-meta {
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .ig-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(217, 179, 74, 0.14);
+      border-radius: var(--radius-sm);
+      padding: 10px 8px;
+      margin-bottom: 14px;
+    }
+
+    .ig-stats strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--cream);
+    }
+
+    .ig-stats span {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .craft-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .craft-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .craft-box strong {
+      display: block;
+      color: var(--gold-bright);
+      font-size: 0.86rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    .craft-box span {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    section.page-section {
+      padding: 36px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .section-kicker {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    h2.section-title {
+      font-family: "Cinzel", serif;
+      font-size: clamp(1.45rem, 2.8vw, 2.1rem);
+      color: var(--cream);
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      background: var(--bg-card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #14100d;
+      border-color: var(--gold-bright);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 20px;
+    }
+
+    .dish-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .dish-media {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #110c0a;
+    }
+
+    .dish-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .festive-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(158, 27, 36, 0.92);
+      color: var(--gold-bright);
+      border: 1px solid rgba(244, 212, 124, 0.45);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .dish-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .dish-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .dish-name {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .dish-price {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--gold-bright);
+      white-space: nowrap;
+    }
+
+    .dish-ingredients-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin-bottom: 3px;
+    }
+
+    .dish-desc {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      flex: 1;
+    }
+
+    .dish-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+    }
+
+    .info-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+
+    .info-card h3 {
+      font-family: "Cinzel", serif;
+      font-size: 1.25rem;
+      color: var(--gold-bright);
+      margin-bottom: 12px;
+    }
+
+    .info-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .info-list strong {
+      color: var(--cream);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.74);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 80;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 520px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(217, 179, 74, 0.16);
+    }
+
+    .modal-head h3 {
+      font-family: "Cinzel", serif;
+      font-size: 1.2rem;
+      color: var(--gold-bright);
+    }
+
+    .close-btn {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      width: 34px;
+      height: 34px;
+      cursor: pointer;
+    }
+
+    .extra-option {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      border: 1px solid rgba(217, 179, 74, 0.14);
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    .extra-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+
+    .extra-price {
+      color: var(--gold-bright);
+      font-weight: 600;
+      font-size: 0.86rem;
+    }
+
+    .notes-input {
+      width: 100%;
+      margin-top: 8px;
+      margin-bottom: 14px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-dark);
+      color: var(--cream);
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(217, 179, 74, 0.12);
+    }
+
+    .cart-item-title {
+      font-weight: 600;
+      color: var(--cream);
+      font-size: 0.94rem;
+    }
+
+    .cart-item-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .cart-total-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 14px 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+    }
+
+    footer.site-footer {
+      border-top: 1px solid var(--border);
+      background: #090706;
+      padding: 28px 0;
+      margin-top: 32px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .craft-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .craft-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <svg style="display:none" aria-hidden="true">
+    <defs>
+      <g id="faro-emblem-mark">
+        <circle cx="50" cy="50" r="45" fill="none" stroke="#ffffff" stroke-width="3.2" />
+        <path d="M31 69 L35 34 L45 34 L49 69 Z" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linejoin="round" />
+        <rect x="33" y="29" width="14" height="5" fill="#ffffff" />
+        <path d="M36 29 L40 21 L44 29 Z" fill="#ffffff" />
+        <line x1="25" y1="24" x2="32" y2="27" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
+        <line x1="23" y1="31" x2="31" y2="32" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
+        <line x1="26" y1="18" x2="34" y2="23" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
+        <path d="M51 24 L81 54 A42 42 0 0 1 51 67 Z" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linejoin="round" />
+        <circle cx="60" cy="41" r="3" fill="#ffffff" />
+        <circle cx="67" cy="49" r="3" fill="#ffffff" />
+        <circle cx="58" cy="54" r="3" fill="#ffffff" />
+        <text x="50" y="79" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-style="italic" font-size="11.5">Faro del gusto</text>
+        <rect x="34" y="83" width="10.6" height="2.6" fill="#1b8a4b" />
+        <rect x="44.6" y="83" width="10.8" height="2.6" fill="#ffffff" />
+        <rect x="55.4" y="83" width="10.6" height="2.6" fill="#c82832" />
+      </g>
+    </defs>
+  </svg>
+
+  <div class="garland-top">
+    🎄 Temporada Navideña en Faro del Gusto · Masa Madre 48h · Horno Napolitano · Plaza Tracoma 🎄
+  </div>
+
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="#inicio" class="brand-mini">
+        <span class="crest-badge"><svg viewBox="0 0 100 100"><use href="#faro-emblem-mark"></use></svg></span>
+        <span>
+          <span class="brand-mini-title">Faro del Gusto</span>
+          <span class="brand-mini-sub">Pizzería Artesanal · Tegucigalpa</span>
+        </span>
+      </a>
+      <nav class="nav-links">
+        <a href="#menu">Menú</a>
+        <a href="#ubicacion">Ubicación</a>
+        <a id="navInstagram" href="#" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <button class="btn btn-gold" type="button" onclick="openCartModal()">
+          Pedido <span class="cart-pill" id="cartCount">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio" class="container">
+    <section class="hero">
+      <div class="hero-panel">
+        <div class="hero-grid">
+          <div>
+            <div class="holiday-chip">✦ Especiales de Navidad & Carta Completa</div>
+            <h1 class="hero-title">Tradición Napolitana con <span>Espíritu Navideño</span></h1>
+            <p class="hero-quote">"La nuestra Pizza e una Historia de amor con Dios"</p>
+            <p class="hero-copy">
+              Elaboramos cada pizza con masa madre natural y larga fermentación de 48 horas, harina italiana y horneado de alta temperatura. Revisa los ingredientes debajo de cada imagen, agrega extras a tu gusto y arma tu pedido directo por WhatsApp.
+            </p>
+            <div class="hero-actions">
+              <a href="#menu" class="btn btn-gold">Explorar la Carta</a>
+              <a id="heroInstagramBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Ver Perfil en Instagram</a>
+              <a id="heroWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-crimson">WhatsApp Directo</a>
+            </div>
+          </div>
+          <div class="ig-showcase">
+            <div class="ig-crest-large"><svg viewBox="0 0 100 100"><use href="#faro-emblem-mark"></use></svg></div>
+            <div class="ig-handle" id="igHandleDisplay">@pizzeria_farodelgusto</div>
+            <div class="ig-meta">Pizza place · Plaza Tracoma km1 hacia Santa Lucía</div>
+            <div class="ig-stats">
+              <div><strong>189</strong><span>Posts</span></div>
+              <div><strong>15K</strong><span>Followers</span></div>
+              <div><strong>48h</strong><span>Masa Madre</span></div>
+            </div>
+            <a id="cardInstagramBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="width:100%;">Abrir @pizzeria_farodelgusto</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="craft-strip">
+        <div class="craft-box"><strong>Harina Italiana</strong><span>Selección auténtica para base ligera y crujiente</span></div>
+        <div class="craft-box"><strong>Masa Madre Natural</strong><span>Elaborada artesanalmente cada día</span></div>
+        <div class="craft-box"><strong>48h Fermentación</strong><span>Cornicione aireado y fácil digestión</span></div>
+        <div class="craft-box"><strong>Horno Napolitano</strong><span>Cocción rápida a alta temperatura</span></div>
+      </div>
+    </section>
+
+    <section id="menu" class="page-section">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">✦ Carta Actualizada · Precios en Lempiras</div>
+          <h2 class="section-title">Nuestro Menú Artesanal</h2>
+        </div>
+        <button class="btn btn-outline" type="button" onclick="openCartModal()">
+          Ver Pedido (<span id="cartCountInline">0</span>) · <span id="cartTotalInline">L. 0</span>
+        </button>
+      </div>
+      <div class="filter-bar" id="categoryFilters"></div>
+      <div class="menu-grid" id="menuGrid"></div>
+    </section>
+
+    <section id="ubicacion" class="page-section">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">✦ Visítanos Esta Temporada</div>
+          <h2 class="section-title">Ubicación y Contacto</h2>
+        </div>
+      </div>
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>Pizzeria Faro del Gusto</h3>
+          <ul class="info-list">
+            <li><strong>Dirección:</strong> Plaza Tracoma km1 saliendo de Tegucigalpa hacia Santa Lucía, Tegucigalpa, Honduras.</li>
+            <li><strong>WhatsApp / Pedidos:</strong> 9372-7632</li>
+            <li><strong>Instagram:</strong> @pizzeria_farodelgusto</li>
+            <li><strong>Personalización:</strong> Ingredientes bajo cada foto y botón + Extras para personalizar cada platillo.</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h3>Pedidos y Especiales</h3>
+          <p class="hero-copy" style="margin-bottom:16px;">Arma tu pedido con extras y notas especiales y envíalo directo por WhatsApp.</p>
+          <div class="hero-actions">
+            <button class="btn btn-gold" type="button" onclick="openCartModal()">Abrir Carrito de Pedido</button>
+            <a href="https://www.google.com/maps/search/?api=1&query=Pizzeria+Faro+del+Gusto+Plaza+Tracoma+Tegucigalpa" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Ver en Google Maps</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="extrasModal" onclick="backdropClose(event, 'extrasModal')">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="extrasModalTitle">Personalizar Platillo</h3>
+        <button class="close-btn" type="button" onclick="closeModal('extrasModal')">✕</button>
+      </div>
+      <p id="extrasBaseInfo" class="cart-item-sub" style="margin-bottom:12px;"></p>
+      <div id="extrasList"></div>
+      <label for="customNotesInput" class="dish-ingredients-label" style="display:block; margin-top:10px;">Nota especial o indicación adicional (opcional)</label>
+      <input id="customNotesInput" class="notes-input" type="text" placeholder="Ej. bien dorada, sin cebolla..." />
+      <div class="cart-total-row"><span>Subtotal del platillo:</span><span id="extrasSubtotalDisplay">L. 0</span></div>
+      <button class="btn btn-gold" style="width:100%;" type="button" onclick="confirmAddWithExtras()">Agregar al Pedido</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="cartModal" onclick="backdropClose(event, 'cartModal')">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Tu Pedido Navideño</h3>
+        <button class="close-btn" type="button" onclick="closeModal('cartModal')">✕</button>
+      </div>
+      <div id="cartItemsContainer"></div>
+      <div class="cart-total-row"><span>Total Estimado:</span><span id="cartModalTotal">L. 0</span></div>
+      <div class="hero-actions">
+        <button class="btn btn-gold" style="flex:1;" type="button" onclick="sendOrderToWhatsApp()">Enviar Pedido por WhatsApp</button>
+        <button class="btn btn-outline" type="button" onclick="clearCart()">Vaciar</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>🎄 <strong>Faro del Gusto PIZZERIA</strong> · Plaza Tracoma km1 hacia Santa Lucía, Tegucigalpa · WhatsApp 9372-7632 · @pizzeria_farodelgusto</p>
+    </div>
+  </footer>
+
+  <script>
+    const BUSINESS_CONFIG = {
+      whatsappNumber: "50493727632",
+      instagramHandle: "@pizzeria_farodelgusto",
+      instagramUrl: "https://www.instagram.com/pizzeria_farodelgusto/"
+    };
+
+    const EXTRAS_OPTIONS = [
+      { id: "extra-mozzarella", name: "Extra Mozzarella Fior di Latte", price: 65 },
+      { id: "extra-pepperoni", name: "Extra Pepperoni Artesanal", price: 75 },
+      { id: "extra-prosciutto", name: "Extra Prosciutto Crudo", price: 95 },
+      { id: "extra-stracciatella", name: "Extra Stracciatella Fresca", price: 85 },
+      { id: "extra-trufa", name: "Toque de Aceite de Trufa", price: 70 },
+      { id: "extra-miel-picante", name: "Miel Picante / Hot Honey", price: 45 }
+    ];
+
+    const CATEGORIES = [
+      { id: "todos", label: "Todos" },
+      { id: "navidad", label: "🎄 Especiales Navidad" },
+      { id: "pizzas-clasicas", label: "Pizzas Clásicas" },
+      { id: "pizze-gourmet", label: "Pizze Gourmet" },
+      { id: "pizza-frita", label: "Pizza Frita" },
+      { id: "panuozzi-novedades", label: "Panuozzi y Novedades" },
+      { id: "entradas", label: "Entradas" },
+      { id: "pastas", label: "Pastas" },
+      { id: "ensaladas", label: "Ensaladas" },
+      { id: "postres", label: "Postres" }
+    ];
+
+    const MENU_ITEMS = [
+      { id: "nav-festive", name: "Festive Prosciutto & Rúcula", price: 485, category: "navidad", holiday: true, ingredients: "Masa madre 48h, mozzarella fresca, prosciutto crudo, rúcula silvestre y aceite de oliva extra virgen.", img: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=80" },
+      { id: "nav-caramellizzata", name: "Caramellizzata Navideña", price: 539, category: "navidad", holiday: true, ingredients: "Mozzarella, taleggio, gorgonzola, cebolla caramelizada, salchicha italiana o prosciutto crudo y queso Parmigiano italiano.", img: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=900&q=80" },
+      { id: "cls-marinara", name: "Marinara Rossa", price: 325, category: "pizzas-clasicas", holiday: false, ingredients: "Salsa de tomate, ajo, orégano y aceite de oliva extra virgen.", img: "https://images.unsplash.com/photo-1593560708920-61dd98c46a4f?auto=format&fit=crop&w=900&q=80" },
+      { id: "cls-margherita", name: "Margherita", price: 379, category: "pizzas-clasicas", holiday: false, ingredients: "Salsa de tomate, mozzarella, parmigiano italiano, albahaca fresca y aceite de oliva extra virgen.", img: "https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?auto=format&fit=crop&w=900&q=80" },
+      { id: "cls-pepperoni", name: "Pepperoni", price: 425, category: "pizzas-clasicas", holiday: false, ingredients: "Salsa de tomate, mozzarella y pepperoni.", img: "https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=900&q=80" },
+      { id: "cls-salsiccia-funghi", name: "Salsiccia e Funghi", price: 425, category: "pizzas-clasicas", holiday: false, ingredients: "Salsa de tomate, mozzarella, salchicha italiana y champiñones.", img: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=900&q=80" },
+      { id: "cls-prosciutto", name: "Prosciutto", price: 435, category: "pizzas-clasicas", holiday: false, ingredients: "Salsa de tomate, mozzarella y prosciutto crudo (fuera cocción).", img: "https://images.unsplash.com/photo-1541745537411-b8046dc6d66c?auto=format&fit=crop&w=900&q=80" },
+      { id: "cls-4-quesos", name: "4 Quesos", price: 435, category: "pizzas-clasicas", holiday: false, ingredients: "Mozzarella, Gorgonzola, queso Parmigiano italiano y provolone.", img: "https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=900&q=80" },
+      { id: "cls-napoletana", name: "Napoletana", price: 459, category: "pizzas-clasicas", holiday: false, ingredients: "Salsa de tomate, salsa de ajo, mozzarella, anchoas y orégano.", img: "https://images.unsplash.com/photo-1590947132387-155cc02f3212?auto=format&fit=crop&w=900&q=80" },
+      { id: "cls-gorgonzola", name: "Gorgonzola", price: 459, category: "pizzas-clasicas", holiday: false, ingredients: "Salsa de tomate, mozzarella, salchicha italiana y queso Gorgonzola.", img: "https://images.unsplash.com/photo-1588315029754-2dd089d39a1a?auto=format&fit=crop&w=900&q=80" },
+      { id: "cls-4-stagioni", name: "4 Stagioni", price: 469, category: "pizzas-clasicas", holiday: false, ingredients: "Salsa de tomate, mozzarella, jamón cocido, champiñones, alcachofas y aceitunas.", img: "https://images.unsplash.com/photo-1595854341625-f33ee10dbf94?auto=format&fit=crop&w=900&q=80" },
+      { id: "cls-prosciutto-funghi", name: "Prosciutto e Funghi", price: 479, category: "pizzas-clasicas", holiday: false, ingredients: "Salsa de tomate, mozzarella, jamones cocidos y champiñones.", img: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=80" },
+      { id: "cls-diavola", name: "Diavola", price: 489, category: "pizzas-clasicas", holiday: false, ingredients: "Salsa de tomate, mozzarella y salchicha italiana, picante.", img: "https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?auto=format&fit=crop&w=900&q=80" },
+      { id: "grm-tartufo", name: "Tartufo", price: 459, category: "pizze-gourmet", holiday: false, ingredients: "Mozzarella, salchicha italiana, aceite de trufa y queso Parmigiano italiano.", img: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=900&q=80" },
+      { id: "grm-mortazza", name: "Mortazza", price: 479, category: "pizze-gourmet", holiday: false, ingredients: "Mozzarella, mortadella italiana, scamorza ahumada, stracciatella, pistacho.", img: "https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?auto=format&fit=crop&w=900&q=80" },
+      { id: "grm-crudaiola", name: "Crudaiola", price: 485, category: "pizze-gourmet", holiday: false, ingredients: "Salsa de tomate, mozzarella, tomate cherry, prosciutto crudo, stracciatella, rúcula, queso Parmigiano italiano y aceite de oliva extra virgen.", img: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=900&q=80" },
+      { id: "grm-caramellizzata", name: "Caramellizzata con Salsiccia Italiana o Prosciutto Crudo", price: 539, category: "pizze-gourmet", holiday: false, ingredients: "Mozzarella, taleggio, gorgonzola, cebolla caramelizada, salchicha italiana o prosciutto crudo y queso Parmigiano italiano.", img: "https://images.unsplash.com/photo-1541745537411-b8046dc6d66c?auto=format&fit=crop&w=900&q=80" },
+      { id: "grm-mediterranea", name: "Mediterranea", price: 549, category: "pizze-gourmet", holiday: false, ingredients: "Mozzarella, camarones, tomate cherry, arúgula, aceitunas negras, queso flor de leche, albahaca y aceite de oliva extra virgen.", img: "https://images.unsplash.com/photo-1595854341625-f33ee10dbf94?auto=format&fit=crop&w=900&q=80" },
+      { id: "frt-prosciutto", name: "Prosciutto (Pizza Frita)", price: 475, category: "pizza-frita", holiday: false, ingredients: "Pizza frita rellena de mozzarella, jamón cocido y salsa de tomate.", img: "https://images.unsplash.com/photo-1590947132387-155cc02f3212?auto=format&fit=crop&w=900&q=80" },
+      { id: "frt-salsiccia-funghi", name: "Salsiccia e Funghi (Pizza Frita)", price: 499, category: "pizza-frita", holiday: false, ingredients: "Pizza frita rellena de mozzarella, salchicha italiana y champiñones.", img: "https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?auto=format&fit=crop&w=900&q=80" },
+      { id: "pan-crudaiolo", name: "Panuozzo Crudaiolo", price: 420, category: "panuozzi-novedades", holiday: false, ingredients: "Pan de pizza artesanal, prosciutto crudo, stracciatella, tomate cherry, arúgula y crema de balsámico.", img: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=80" },
+      { id: "nov-la-golosa", name: "La Golosa", price: 560, category: "panuozzi-novedades", holiday: false, ingredients: "Mozzarella, scamorza ahumada, pecorino, pomodorini confitados, pancetta crocante, stracciatella y miel picante.", img: "https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=900&q=80" },
+      { id: "nov-costa-amalfitana", name: "Costa Amalfitana", price: 589, category: "panuozzi-novedades", holiday: false, ingredients: "Crema de zucchini, mozzarella, camarones salteados, ralladura de limón, albahaca y aceite de oliva extra virgen.", img: "https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=900&q=80" },
+      { id: "ent-bruschetta-caprese", name: "Bruschetta Caprese", price: 300, category: "entradas", holiday: false, ingredients: "Pan de masa madre tostado, tomate fresco, mozzarella, albahaca y aceite de oliva extra virgen.", img: "https://images.unsplash.com/photo-1572695157366-5e585ab2b69f?auto=format&fit=crop&w=900&q=80" },
+      { id: "ent-bruschetta-prosciutto", name: "Bruschetta al Prosciutto Crudo", price: 320, category: "entradas", holiday: false, ingredients: "Pan de masa madre tostado, prosciutto crudo, stracciatella y reducción de balsámico.", img: "https://images.unsplash.com/photo-1506280754576-f6fa8a873550?auto=format&fit=crop&w=900&q=80" },
+      { id: "ent-parmigiana", name: "Parmigiana de Berenjene", price: 345, category: "entradas", holiday: false, ingredients: "Berenjena, salsa de tomate, mozzarella, Parmigiano y albahaca, al horno.", img: "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=900&q=80" },
+      { id: "ent-bruschetta-salmone", name: "Bruschetta al Salmone", price: 350, category: "entradas", holiday: false, ingredients: "Pan de masa madre tostado, salmón ahumado, rúcula y ralladura de limón.", img: "https://images.unsplash.com/photo-1541529086526-db283c563270?auto=format&fit=crop&w=900&q=80" },
+      { id: "ent-gnocco-prosciutto", name: "Gnocco Fritto al Prosciutto Crudo", price: 472, category: "entradas", holiday: false, ingredients: "Masa frita artesanal, prosciutto crudo italiano y aceite de oliva extra virgen.", img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=80" },
+      { id: "ent-tabla", name: "Tabla di Formaggi e Salumi", price: 598, category: "entradas", holiday: false, ingredients: "Selección de quesos italianos, embutidos curados, focaccia o pan de masa madre.", img: "https://images.unsplash.com/photo-1505576399279-565b52d4ac71?auto=format&fit=crop&w=900&q=80" },
+      { id: "pst-tagliatelle-burro", name: "Tagliatelle Burro e Parmigiano", price: 315, category: "pastas", holiday: false, ingredients: "Pasta fresca al huevo, mantequilla y queso Parmigiano italiano.", img: "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=900&q=80" },
+      { id: "pst-casarecce-pesto", name: "Casarecce al Pesto albahaca y arugola", price: 380, category: "pastas", holiday: false, ingredients: "Pasta fresca con pesto de albahaca, queso Parmigiano italiano y Pecorino Romano.", img: "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=900&q=80" },
+      { id: "pst-ravioli", name: "Ravioli Ricotta e Spinaci", price: 400, category: "pastas", holiday: false, ingredients: "Pasta fresca rellena de ricotta y espinaca con mantequilla y salvia.", img: "https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=900&q=80" },
+      { id: "pst-ragu", name: "Tagliatelle al Ragù Bolognese", price: 405, category: "pastas", holiday: false, ingredients: "Pasta fresca con ragú tradicional cocinado lentamente.", img: "https://images.unsplash.com/photo-1563379926898-05f4575a45d8?auto=format&fit=crop&w=900&q=80" },
+      { id: "pst-carbonara", name: "Spaghetti alla Carbonara", price: 425, category: "pastas", holiday: false, ingredients: "Pasta italiana de trigo duro, pancetta curada, yema de huevo, Pecorino Romano y pimienta negra.", img: "https://images.unsplash.com/photo-1612874742237-6526221588e3?auto=format&fit=crop&w=900&q=80" },
+      { id: "pst-lasagna", name: "Lasagna alla Bolognese", price: 435, category: "pastas", holiday: false, ingredients: "Capas de pasta fresca, ragú boloñés, bechamel y Parmigiano.", img: "https://images.unsplash.com/photo-1574894709920-11b28e7367e3?auto=format&fit=crop&w=900&q=80" },
+      { id: "ens-caprese", name: "Caprese", price: 345, category: "ensaladas", holiday: false, ingredients: "Mozzarella fresca, tomate, albahaca, aceite de oliva extra virgen y reducción de balsámico.", img: "https://images.unsplash.com/photo-1592417817098-8fd3d9eb14a5?auto=format&fit=crop&w=900&q=80" },
+      { id: "ens-tonnarella", name: "Tonnarella", price: 403, category: "ensaladas", holiday: false, ingredients: "Lechugas frescas, atún, tomate cherry, cebolla morada, aceitunas negras y aderezo italiano.", img: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=80" },
+      { id: "ens-selvatica", name: "Selvatica", price: 437, category: "ensaladas", holiday: false, ingredients: "Mix de hojas verdes, tomate cherry, queso feta, nueces, manzana y vinagreta de miel.", img: "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=900&q=80" },
+      { id: "dst-tiramisu", name: "Tiramisù", price: 289, category: "postres", holiday: false, ingredients: "Postre italiano de café, mascarpone y cacao.", img: "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=900&q=80" },
+      { id: "dst-pizza-nutella", name: "Pizza Nutella Pistacchio", price: 289, category: "postres", holiday: false, ingredients: "Pizza dulce con Nutella y pistacho.", img: "./IMG_1715.jpg" },
+      { id: "dst-gnocco-nutella", name: "Gnocco Fritto con Nutella y Pistacho", price: 289, category: "postres", holiday: false, ingredients: "Gnocco frito servido con Nutella y pistacho.", img: "./IMG_1716.jpg" }
+    ];
+
+    let activeCategory = "todos";
+    let activeDishForExtras = null;
+    const cart = [];
+
+    function formatLempira(amount) {
+      return "L. " + Number(amount || 0).toLocaleString("es-HN");
+    }
+
+    function applyBrandLinks() {
+      const waHref = "https://wa.me/" + BUSINESS_CONFIG.whatsappNumber + "?text=" + encodeURIComponent("¡Hola Faro del Gusto! Me gustaría hacer un pedido de Navidad.");
+      document.getElementById("navInstagram").href = BUSINESS_CONFIG.instagramUrl;
+      document.getElementById("heroInstagramBtn").href = BUSINESS_CONFIG.instagramUrl;
+      document.getElementById("cardInstagramBtn").href = BUSINESS_CONFIG.instagramUrl;
+      document.getElementById("heroWhatsappBtn").href = waHref;
+      document.getElementById("igHandleDisplay").textContent = BUSINESS_CONFIG.instagramHandle;
+    }
+
+    function renderFilters() {
+      const bar = document.getElementById("categoryFilters");
+      bar.innerHTML = CATEGORIES.map((cat) => `<button type="button" class="filter-btn ${activeCategory === cat.id ? "active" : ""}" onclick="selectCategory('${cat.id}')">${cat.label}</button>`).join("");
+    }
+
+    function selectCategory(categoryId) {
+      activeCategory = categoryId;
+      renderFilters();
+      renderMenu();
+    }
+
+    function renderMenu() {
+      const grid = document.getElementById("menuGrid");
+      const items = activeCategory === "todos" ? MENU_ITEMS : MENU_ITEMS.filter((item) => item.category === activeCategory);
+      grid.innerHTML = items.map((item) => `
+        <article class="dish-card">
+          <div>
+            <div class="dish-media">
+              <img src="${item.img}" alt="${item.name}" loading="lazy" />
+              ${item.holiday ? `<span class="festive-tag">🎄 Especial Navidad</span>` : ""}
+            </div>
+            <div class="dish-body">
+              <div class="dish-top">
+                <h3 class="dish-name">${item.name}</h3>
+                <span class="dish-price">${formatLempira(item.price)}</span>
+              </div>
+              <div class="dish-ingredients-label">Ingredientes / Contenido</div>
+              <p class="dish-desc">${item.ingredients}</p>
+              <div class="dish-actions">
+                <button class="btn btn-gold" type="button" onclick="quickAddItem('${item.id}')">Agregar</button>
+                <button class="btn btn-outline" type="button" onclick="openExtrasModal('${item.id}')">+ Extras</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function quickAddItem(itemId) {
+      const dish = MENU_ITEMS.find((d) => d.id === itemId);
+      if (!dish) return;
+      cart.push({ id: dish.id, name: dish.name, basePrice: dish.price, extras: [], notes: "", unitTotal: dish.price });
+      updateCartBadges();
+    }
+
+    function openExtrasModal(itemId) {
+      const dish = MENU_ITEMS.find((d) => d.id === itemId);
+      if (!dish) return;
+      activeDishForExtras = dish;
+      document.getElementById("extrasModalTitle").textContent = dish.name;
+      document.getElementById("extrasBaseInfo").textContent = `Base: ${formatLempira(dish.price)} · Incluye: ${dish.ingredients}`;
+      document.getElementById("customNotesInput").value = "";
+      document.getElementById("extrasList").innerHTML = EXTRAS_OPTIONS.map((ex) => `
+        <label class="extra-option">
+          <span class="extra-left"><input type="checkbox" value="${ex.id}" onchange="recalculateExtrasSubtotal()" /><span>${ex.name}</span></span>
+          <span class="extra-price">+${formatLempira(ex.price)}</span>
+        </label>
+      `).join("");
+      recalculateExtrasSubtotal();
+      document.getElementById("extrasModal").classList.add("open");
+    }
+
+    function recalculateExtrasSubtotal() {
+      if (!activeDishForExtras) return;
+      const checkedIds = Array.from(document.querySelectorAll("#extrasList input:checked")).map((el) => el.value);
+      const extrasSum = checkedIds.reduce((acc, id) => {
+        const found = EXTRAS_OPTIONS.find((e) => e.id === id);
+        return acc + (found ? found.price : 0);
+      }, 0);
+      document.getElementById("extrasSubtotalDisplay").textContent = formatLempira(activeDishForExtras.price + extrasSum);
+    }
+
+    function confirmAddWithExtras() {
+      if (!activeDishForExtras) return;
+      const checkedIds = Array.from(document.querySelectorAll("#extrasList input:checked")).map((el) => el.value);
+      const selectedExtras = checkedIds.map((id) => EXTRAS_OPTIONS.find((e) => e.id === id)).filter(Boolean);
+      const extrasSum = selectedExtras.reduce((acc, e) => acc + e.price, 0);
+      const notes = document.getElementById("customNotesInput").value.trim();
+      cart.push({ id: activeDishForExtras.id, name: activeDishForExtras.name, basePrice: activeDishForExtras.price, extras: selectedExtras, notes, unitTotal: activeDishForExtras.price + extrasSum });
+      updateCartBadges();
+      closeModal("extrasModal");
+    }
+
+    function getCartTotal() {
+      return cart.reduce((sum, item) => sum + item.unitTotal, 0);
+    }
+
+    function updateCartBadges() {
+      const count = cart.length;
+      const totalStr = formatLempira(getCartTotal());
+      document.getElementById("cartCount").textContent = count;
+      document.getElementById("cartCountInline").textContent = count;
+      document.getElementById("cartTotalInline").textContent = totalStr;
+      document.getElementById("cartModalTotal").textContent = totalStr;
+    }
+
+    function openCartModal() {
+      renderCartItems();
+      document.getElementById("cartModal").classList.add("open");
+    }
+
+    function renderCartItems() {
+      const container = document.getElementById("cartItemsContainer");
+      updateCartBadges();
+      if (cart.length === 0) {
+        container.innerHTML = `<p class="cart-item-sub" style="padding:14px 0;">Tu carrito está vacío.</p>`;
+        return;
+      }
+      container.innerHTML = cart.map((entry, idx) => {
+        const extrasText = entry.extras.length ? `Extras: ${entry.extras.map((e) => `${e.name} (+${formatLempira(e.price)})`).join(", ")}` : "Sin extras adicionales";
+        const noteText = entry.notes ? ` · Nota: "${entry.notes}"` : "";
+        return `
+          <div class="cart-item">
+            <div>
+              <div class="cart-item-title">${entry.name} (${formatLempira(entry.basePrice)})</div>
+              <div class="cart-item-sub">${extrasText}${noteText}</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="dish-price">${formatLempira(entry.unitTotal)}</div>
+              <button class="btn btn-outline" style="padding:4px 8px; font-size:0.74rem; margin-top:4px;" type="button" onclick="removeCartItem(${idx})">Quitar</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function removeCartItem(index) {
+      cart.splice(index, 1);
+      renderCartItems();
+    }
+
+    function clearCart() {
+      cart.length = 0;
+      renderCartItems();
+    }
+
+    function sendOrderToWhatsApp() {
+      if (cart.length === 0) return;
+      const lines = [
+        "*Pedido — Faro del Gusto PIZZERIA*",
+        "Plaza Tracoma km1 hacia Santa Lucía, Tegucigalpa",
+        ""
+      ];
+      cart.forEach((item, i) => {
+        lines.push(`${i + 1}. *${item.name}* — ${formatLempira(item.unitTotal)}`);
+        if (item.extras.length > 0) {
+          lines.push(`   • Extras: ${item.extras.map((e) => e.name).join(", ")}`);
+        }
+        if (item.notes) {
+          lines.push(`   • Nota: ${item.notes}`);
+        }
+      });
+      lines.push("", `*Total Estimado:* ${formatLempira(getCartTotal())}`);
+      window.open(
+        "https://wa.me/" + BUSINESS_CONFIG.whatsappNumber + "?text=" + encodeURIComponent(lines.join("\n")),
+        "_blank",
+        "noopener,noreferrer"
+      );
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.remove("open");
+    }
+
+    function backdropClose(event, modalId) {
+      if (event.target.id === modalId) {
+        closeModal(modalId);
+      }
+    }
+
+    applyBrandLinks();
+    renderFilters();
+    renderMenu();
+    updateCartBadges();
+  </script>
+</body>
+</html>
