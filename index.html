@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pizzería Faro del Gusto — Plaza Tracoma, Tegucigalpa</title>
+  <style>
+    :root {
+      --bg: #0c0705;
+      --surface: #170e0b;
+      --surface-2: #241611;
+      --text: #fffaf5;
+      --muted: #e0c8ba;
+      --gold: #f4b433;
+      --red: #d92424;
+      --green: #24997e;
+      --border: rgba(244, 180, 51, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Playfair Display", serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    /* 1. PRESENTACIÓN INICIAL (3 Segundos) */
+    .intro-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at center, #24130d 0%, #0c0705 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.5s;
+    }
+
+    .intro-splash.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .intro-logo {
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      border: 3px solid var(--gold);
+      box-shadow: 0 0 25px rgba(244, 180, 51, 0.35);
+      margin-bottom: 20px;
+      object-fit: cover;
+      animation: pulseLogo 2.5s infinite ease-in-out;
+    }
+
+    @keyframes pulseLogo {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 25px rgba(244, 180, 51, 0.35); }
+      50% { transform: scale(1.04); box-shadow: 0 0 35px rgba(244, 180, 51, 0.55); }
+    }
+
+    .intro-subtitle {
+      font-size: 0.82rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .intro-title {
+      font-size: clamp(1.8rem, 5vw, 2.7rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+      letter-spacing: 0.5px;
+    }
+
+    .intro-quote {
+      max-width: 540px;
+      font-size: 1.15rem;
+      color: var(--gold);
+      font-style: italic;
+      margin-bottom: 18px;
+      line-height: 1.4;
+      font-family: "Georgia", serif;
+    }
+
+    .intro-desc {
+      max-width: 500px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 24px;
+      line-height: 1.45;
+    }
+
+    .skip-btn {
+      background: rgba(244, 180, 51, 0.12);
+      color: var(--gold);
+      border: 1.5px solid var(--gold);
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .skip-btn:hover {
+      background: var(--gold);
+      color: #0c0705;
+    }
+
+    /* 2. DISEÑO PRINCIPAL DEL SITIO */
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 16px 16px 60px;
+    }
+
+    /* Frase principal arriba del menú con signos de exclamación */
+    .motto-banner {
+      background: linear-gradient(135deg, #30170f, #170e0b);
+      border-left: 4px solid var(--gold);
+      border-right: 1px solid var(--border);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+    }
+
+    .motto-text {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      font-weight: 800;
+      color: var(--gold);
+      line-height: 1.4;
+      font-style: italic;
+    }
+
+    .motto-sub {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* Hero Header */
+    .hero {
+      background: linear-gradient(150deg, var(--surface), var(--surface-2));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px 20px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+    }
+
+    .status-open {
+      background: rgba(36, 153, 126, 0.22);
+      color: #5eead4;
+    }
+
+    .status-closed {
+      background: rgba(217, 36, 36, 0.22);
+      color: #fca5a5;
+    }
+
+    .hero-logo-small {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      margin-bottom: 10px;
+      object-fit: cover;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 4.5vw, 2.4rem);
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .tagline {
+      font-size: 1.05rem;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .address {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .chef-note {
+      font-size: 0.94rem;
+      color: var(--muted);
+      line-height: 1.5;
+      max-width: 660px;
+      margin: 0 auto;
+    }
+
+    /* 3. SECCIÓN DE MENÚS ESPECIALES / PROMOCIONES */
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .promo-card {
+      background: linear-gradient(135deg, rgba(217, 36, 36, 0.16), rgba(244, 180, 51, 0.08));
+      border: 1px solid rgba(244, 180, 51, 0.3);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .promo-badge {
+      display: inline-block;
+      background: var(--red);
+      color: #fff;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .promo-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .promo-subtitle {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .promo-image-container {
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+      background: #120b09;
+      margin-top: 12px;
+    }
+
+    .promo-image {
+      width: 100%;
+      display: block;
+      max-height: 480px;
+      object-fit: contain;
+    }
+
+    /* Horarios */
+    .hours-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+    }
+
+    .hour-item {
+      background: var(--surface-2);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .hour-day {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .hour-time {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Menú */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .menu-item {
+      background: var(--surface-2);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .item-name {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .item-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .item-price {
+      font-weight: 800;
+      color: var(--gold);
+      font-size: 0.95rem;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin: 14px 0 6px;
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    input[type="text"]:focus,
+    textarea:focus {
+      border-color: var(--gold);
+    }
+
+    .btn-wa {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      margin-top: 14px;
+      background: #25d366;
+      color: #061009;
+      font-weight: 800;
+      font-size: 1rem;
+      text-decoration: none;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 18px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .btn-wa:hover {
+      background: #20ba59;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. PANTALLA DE PRESENTACIÓN (3 Segundos) -->
+  <div class="intro-splash" id="introSplash">
+    <img src="logo.jpg" alt="Logo Pizzería Faro del Gusto" class="intro-logo" onerror="this.src='095cdd3c955d.jpg';" />
+    <div class="intro-subtitle">Pizzería Faro del Gusto</div>
+    <h2 class="intro-title">El auténtico sabor de Italia</h2>
+    <p class="intro-quote">"Italia en cada bocado, pasión en cada pizza y sabor que invita a regresar"</p>
+    <p class="intro-desc">
+      De la mano de nuestro chef italiano, le invitamos a descubrir el verdadero gusto de la pizza italiana. Cada preparación lleva dedicación, pasión y excelencia.
+    </p>
+    <button type="button" class="skip-btn" id="skipIntroBtn">Entrar al menú</button>
+  </div>
+
+  <div class="container">
+    <!-- Frase principal arriba del todo -->
+    <div class="motto-banner">
+      <div class="motto-text">
+        ¡Visítanos, pruebe nuestra sazón y déjese conquistar por Italia y sea una excusa para reunirse!
+      </div>
+      <div class="motto-sub">
+        Tradición italiana, pasión y excelencia en cada pizza.
+      </div>
+    </div>
+
+    <!-- Hero Header -->
+    <header class="hero">
+      <div class="hero-top">
+        <img src="logo.jpg" alt="Faro del Gusto" class="hero-logo-small" onerror="this.src='095cdd3c955d.jpg';" />
+      </div>
+      <h1>Pizzería Faro del Gusto</h1>
+      <div class="tagline">El auténtico sabor de Italia en Tegucigalpa</div>
+      <div class="address">📍 Plaza Tracoma, km 1 hacia Santa Lucía, Tegucigalpa</div>
+      <div class="hero-top" style="justify-content:center; margin-top:8px;">
+        <span class="status-pill" id="openStatusPill">Verificando horario...</span>
+      </div>
+      <p class="chef-note">
+        De la mano de nuestro chef italiano, le invitamos a descubrir el verdadero gusto de la pizza italiana. Cada preparación lleva dedicación, pasión y ese toque especial que convierte cada bocado en una experiencia inolvidable.
+      </p>
+    </header>
+
+    <!-- 2. SECCIÓN ESPECIAL DE PROMOCIONES -->
+    <section class="section-card">
+      <div class="section-title">
+        ✨ Menús Especiales & Promociones
+      </div>
+      <div class="promo-card">
+        <span class="promo-badge">Promoción Especial · Martes 15 de diciembre</span>
+        <div class="promo-title">Pide 2 Pizzas y la Segunda al 50%</div>
+        <div class="promo-subtitle">
+          Descuento aplicado a la pizza de menor valor. Válido en nuestras pizzas clásicas y gourmet. Aplica en restaurante y para llevar.
+        </div>
+        <div class="promo-image-container">
+          <img src="promo.jpg" alt="Promoción Martes Pizzería Faro del Gusto" class="promo-image" onerror="this.src='0cf409-1-extra.jpg';" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Horarios de Atención -->
+    <section class="section-card">
+      <div class="section-title">🕒 Horarios de Atención</div>
+      <div class="hours-grid">
+        <div class="hour-item">
+          <div class="hour-day">Lunes a Jueves</div>
+          <div class="hour-time">11:30 AM – 9:00 PM</div>
+        </div>
+        <div class="hour-item">
+          <div class="hour-day">Viernes a Domingo</div>
+          <div class="hour-time">11:30 AM – 10:00 PM</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Carta y Personalización -->
+    <section class="section-card">
+      <div class="section-title">🍕 Arma Tu Paquete a Tu Gusto</div>
+      <div class="menu-grid" style="margin-bottom: 14px;">
+        <div class="menu-item">
+          <div>
+            <div class="item-name">Pizza Artesanal Clásica</div>
+            <p class="item-desc">Masa artesanal de fermentación lenta, salsa pomodoro y mozzarella.</p>
+          </div>
+          <div class="item-price">L. 280</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="item-name">Pizza Gourmet Especial</div>
+            <p class="item-desc">Ingredientes importados, queso fresco, albahaca y recetas tradicionales.</p>
+          </div>
+          <div class="item-price">L. 340</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="item-name">Combo Reunión Familiar</div>
+            <p class="item-desc">Pizzas grandes ideales para compartir y disfrutar en grupo.</p>
+          </div>
+          <div class="item-price">L. 560</div>
+        </div>
+      </div>
+
+      <label for="pkgInput">Arma tu paquete a tu gusto</label>
+      <input type="text" id="pkgInput" placeholder="Ej. 2 pizzas (clásica y gourmet), extra orégano, para llevar..." />
+
+      <label for="noteInput">Notas o especificaciones del pedido</label>
+      <textarea id="noteInput" rows="2" placeholder="Ej. Para recoger en Plaza Tracoma a las 7:00 PM..."></textarea>
+
+      <button type="button" class="btn-wa" id="sendWaBtn">Pedir por WhatsApp (9372-7632)</button>
+    </section>
+  </div>
+
+  <script>
+    // Temporizador de presentación de 3 segundos
+    const splash = document.getElementById("introSplash");
+    const closeSplash = () => splash.classList.add("hide");
+    const introTimer = setTimeout(closeSplash, 3000);
+    document.getElementById("skipIntroBtn").addEventListener("click", () => {
+      clearTimeout(introTimer);
+      closeSplash();
+    });
+
+    // Indicador dinámico de estado Abierto / Cerrado (Tegucigalpa UTC-6)
+    function checkOpenStatus() {
+      const pill = document.getElementById("openStatusPill");
+      const now = new Date();
+      const hnTime = new Date(now.getTime() - (6 * 60 * 60 * 1000));
+      const day = hnTime.getUTCDay(); // 0=Dom, 1=Lun..6=Sáb
+      const totalMin = hnTime.getUTCHours() * 60 + hnTime.getUTCMinutes();
+
+      const openMin = 11 * 60 + 30; // 11:30 AM
+      const closeMin = (day === 0 || day === 5 || day === 6) ? 22 * 60 : 21 * 60; // 10:00 PM o 9:00 PM
+
+      const isOpen = totalMin >= openMin && totalMin < closeMin;
+      pill.className = "status-pill " + (isOpen ? "status-open" : "status-closed");
+      pill.textContent = isOpen 
+        ? `Abierto ahora · Cierra a las ${closeMin === 1320 ? '10:00 PM' : '9:00 PM'}` 
+        : "Cerrado en este momento";
+    }
+    checkOpenStatus();
+
+    // Pedido por WhatsApp
+    document.getElementById("sendWaBtn").addEventListener("click", () => {
+      const pkg = document.getElementById("pkgInput").value.trim() || "Por definir";
+      const note = document.getElementById("noteInput").value.trim() || "Ninguna";
+      const message = [
+        "¡Hola Pizzería Faro del Gusto! Vi el menú en la web y quiero armar mi pedido:",
+        `- Paquete a mi gusto: ${pkg}`,
+        `- Notas adicionales: ${note}`
+      ].join("\n");
+      window.open(`https://wa.me/50493727632?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+    });
+  </script>
+</body>
+</html>
