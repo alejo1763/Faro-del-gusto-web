@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Faro del Gusto</title>
+  <style>
+    :root {
+      --bg: #120e0c;
+      --surface: #1d1613;
+      --surface-2: #281e1a;
+      --text: #fbf6f0;
+      --muted: #cbbba9;
+      --accent: #e06a2b;
+      --accent-hover: #c8561b;
+      --gold: #f2b84b;
+      --border: rgba(255, 255, 255, 0.12);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 94px;
+    }
+
+    /* PANTALLA DE INICIO ESTABLE */
+    .welcome-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: radial-gradient(circle at top, rgba(224, 106, 43, 0.25), rgba(18, 14, 12, 0.99) 72%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .welcome-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .welcome-box {
+      max-width: 540px;
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid rgba(242, 184, 75, 0.35);
+      border-radius: 24px;
+      padding: 32px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    .welcome-logo {
+      font-size: 1.5rem;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+    }
+
+    .welcome-logo span {
+      color: var(--gold);
+    }
+
+    .welcome-motto {
+      color: var(--text);
+      font-size: 1.05rem;
+      font-weight: 500;
+    }
+
+    .lang-prompt {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .lang-buttons {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .lang-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn:hover,
+    .lang-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 20px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s ease;
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-2);
+    }
+
+    /* NAV */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(18, 14, 12, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.12rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand span {
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .lang-select-mini {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* HERO */
+    .hero {
+      max-width: 1160px;
+      margin: 24px auto 0;
+      padding: 0 20px;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, rgba(224, 106, 43, 0.25), rgba(29, 22, 19, 0.96)),
+                  url("images/pizza-clasica.jpg") center/cover no-repeat;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 46px 32px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .pill {
+      display: inline-block;
+      width: fit-content;
+      background: rgba(242, 184, 75, 0.16);
+      color: var(--gold);
+      border: 1px solid rgba(242, 184, 75, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.5vw, 3.1rem);
+      line-height: 1.12;
+      max-width: 20ch;
+    }
+
+    .hero p {
+      color: #f3e8dc;
+      max-width: 60ch;
+    }
+
+    /* MENÚ */
+    main {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 36px 20px;
+    }
+
+    .section-header {
+      margin-bottom: 16px;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-img-wrap {
+      position: relative;
+      height: 190px;
+      background: var(--surface-2);
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--gold);
+      color: #1b120b;
+      font-weight: 800;
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .card-title {
+      font-size: 1.06rem;
+      font-weight: 700;
+    }
+
+    .card-price {
+      font-weight: 800;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    .card-desc {
+      color: var(--muted);
+      font-size: 0.9rem;
+      flex: 1;
+    }
+
+    .option-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface-2);
+      padding: 10px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+    }
+
+    .option-group select {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+    }
+
+    .addon-check {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .addon-check span.left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    /* UBICACIÓN */
+    .info-box {
+      margin-top: 44px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      align-items: center;
+    }
+
+    .info-box img {
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      max-height: 260px;
+      object-fit: cover;
+    }
+
+    /* CARRITO Y BARRA */
+    .floating-bar {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 720px;
+      background: #231a16;
+      border: 1px solid rgba(242, 184, 75, 0.45);
+      border-radius: 999px;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 50;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      justify-content: flex-end;
+      z-index: 60;
+    }
+
+    .cart-drawer.open {
+      display: flex;
+    }
+
+    .cart-panel {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      height: 100%;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      overflow-y: auto;
+    }
+
+    .cart-items {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .cart-item {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+
+    .qty-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .notes-input {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      min-height: 64px;
+    }
+  </style>
+</head>
+<body>
+  <!-- PANTALLA DE INICIO ESTABLE -->
+  <div class="welcome-screen" id="welcomeScreen">
+    <div class="welcome-box">
+      <div class="welcome-logo" id="welcomeBrand">FARO DEL GUSTO <span>PIZZERÍA</span></div>
+      <p class="welcome-motto" id="welcomeMotto"></p>
+      <p class="lang-prompt" id="langPrompt"></p>
+      <div class="lang-buttons">
+        <button class="lang-btn active" data-lang="es">Español</button>
+        <button class="lang-btn" data-lang="it">Italiano</button>
+        <button class="lang-btn" data-lang="en">English</button>
+      </div>
+      <button class="btn" id="continueToMenuBtn" style="width: 100%; margin-top: 4px;"></button>
+    </div>
+  </div>
+
+  <header>
+    <div class="nav">
+      <a href="#inicio" class="brand" id="headerBrand">FARO DEL GUSTO <span>PIZZERÍA</span></a>
+      <nav class="nav-links">
+        <a href="#inicio" id="navHome"></a>
+        <a href="#menu" id="navMenu"></a>
+        <a href="#ubicacion" id="navLocation"></a>
+      </nav>
+      <div class="nav-right">
+        <select class="lang-select-mini" id="headerLangSelect">
+          <option value="es">Español</option>
+          <option value="it">Italiano</option>
+          <option value="en">English</option>
+        </select>
+        <button class="btn" id="openCartTopBtn">
+          <span id="cartLabelTop"></span> (<span id="topCartCount">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="inicio">
+    <div class="hero-card">
+      <span class="pill" id="heroPill"></span>
+      <h1 id="heroTitle"></h1>
+      <p id="heroDesc"></p>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:4px;">
+        <a href="#menu" class="btn" id="heroCta"></a>
+        <button class="btn btn-outline" id="changeLangScreenBtn"></button>
+      </div>
+    </div>
+  </section>
+
+  <main id="menu">
+    <div class="section-header">
+      <h2 id="menuHeading"></h2>
+      <p id="taxNote"></p>
+    </div>
+
+    <div class="filters" id="categoryFilters"></div>
+    <div class="menu-grid" id="menuGrid"></div>
+
+    <section class="info-box" id="ubicacion">
+      <div>
+        <span class="pill" id="locPill"></span>
+        <h2 id="locTitle" style="margin-top: 8px; margin-bottom: 10px;"></h2>
+        <p id="locAddressText" style="color: var(--muted); margin-bottom: 8px;"></p>
+        <p id="locPhoneText" style="color: var(--muted); margin-bottom: 14px;"></p>
+        <a id="locWaBtn" href="#" target="_blank" rel="noopener" class="btn"></a>
+      </div>
+      <div>
+        <img src="images/ubicacion-faro.jpg" alt="" onerror="this.style.display='none'" />
+      </div>
+    </section>
+  </main>
+
+  <div class="floating-bar">
+    <div>
+      <strong id="barSummary"></strong>
+      <div style="font-size:0.85rem; color:var(--gold);">
+        <span id="totalLabel"></span>: L <span id="barTotal">0</span>
+      </div>
+    </div>
+    <button class="btn" id="openCartBottomBtn"></button>
+  </div>
+
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-panel">
+      <div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+          <h3 id="drawerTitle"></h3>
+          <button class="btn btn-outline" id="closeCartBtn" style="padding:6px 12px;"></button>
+        </div>
+        <div class="cart-items" id="cartItemsContainer"></div>
+      </div>
+
+      <div style="border-top:1px solid var(--border); padding-top:14px; display:flex; flex-direction:column; gap:12px;">
+        <label style="font-size:0.85rem; color:var(--muted);">
+          <span id="notesLabel"></span>
+          <textarea class="notes-input" id="orderNotes"></textarea>
+        </label>
+        <div style="display:flex; justify-content:space-between; font-size:1.08rem; font-weight:800;">
+          <span id="drawerTotalLabel"></span>
+          <span style="color:var(--gold);">L <span id="drawerTotal">0</span></span>
+        </div>
+        <button class="btn" id="sendWhatsAppBtn" style="width:100%;"></button>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    const WHATSAPP_NUMBER = "50497127795";
+    let currentLang = "es";
+    let activeCategory = "ALL";
+    let cart = [];
+
+    const UI_TEXT = {
+      es: {
+        pageTitle: "Faro del Gusto | Pizzería y Especiales",
+        brandMain: "FARO DEL GUSTO",
+        brandSub: "PIZZERÍA",
+        navHome: "Inicio",
+        navMenu: "Menú",
+        navLocation: "Ubicación",
+        motto: "Pizzas artesanales, especiales navideños y sabor que ilumina tu mesa — Plaza Tracoma.",
+        prompt: "Elige el idioma para cambiar el menú y continuar:",
+        continueBtn: "Continuar al menú",
+        changeLangBtn: "Cambiar idioma",
+        cartTop: "Carrito",
+        heroPill: "Pizzería y Especiales • Plaza Tracoma",
+        heroTitle: "Pizzas recién horneadas y especiales de temporada",
+        heroDesc: "Disfruta nuestras pizzas, especiales navideños y combos. Arma tu pedido y envíalo directo por WhatsApp.",
+        heroCta: "Ver menú",
+        menuHeading: "Nuestro Menú",
+        taxNote: "Precios en Lempiras (L)",
+        locPill: "Ubicación",
+        locTitle: "Faro del Gusto",
+        locAddress: "Dirección: Plaza Tracoma, Tegucigalpa, Honduras.",
+        locPhone: "Teléfono y WhatsApp: +504 9712-7795",
+        locWaBtn: "Escribir por WhatsApp",
+        locWaMsg: "Hola Faro del Gusto, quiero hacer una consulta o pedido.",
+        allCat: "Todos",
+        optionLabel: "Tamaño / Opción:",
+        extrasLabel: "Extras (suman al precio):",
+        addBtn: "Agregar al pedido",
+        imgMissing: "Imagen pendiente",
+        totalLabel: "Total",
+        viewOrder: "Ver pedido",
+        drawerTitle: "Tu Pedido",
+        closeBtn: "Cerrar",
+        emptyCart: "Tu pedido está vacío.",
+        notesLabel: "Notas adicionales:",
+        notesPlaceholder: "Ej. Orilla crujiente, sin picante...",
+        sendWa: "Enviar por WhatsApp",
+        emptyAlert: "Agrega al menos un producto antes de enviar por WhatsApp.",
+        itemWord: "producto",
+        itemsWord: "productos",
+        waIntro: "Hola Faro del Gusto, quiero hacer este pedido:",
+        waTotal: "Total",
+        waNotes: "Notas"
+      },
+      it: {
+        pageTitle: "Faro del Gusto | Pizzeria e Specialità",
+        brandMain: "FARO DEL GUSTO",
+        brandSub: "PIZZERIA",
+        navHome: "Inizio",
+        navMenu: "Menu",
+        navLocation: "Posizione",
+        motto: "Pizze artigianali, specialità natalizie e gusto che illumina la tavola — Plaza Tracoma.",
+        prompt: "Scegli la lingua per cambiare il menu e continuare:",
+        continueBtn: "Continua al menu",
+        changeLangBtn: "Cambia lingua",
+        cartTop: "Carrello",
+        heroPill: "Pizzeria e Specialità • Plaza Tracoma",
+        heroTitle: "Pizze appena sfornate e specialità di stagione",
+        heroDesc: "Scopri le nostre pizze, le specialità natalizie e le proposte del giorno. Componi l'ordine e invialo su WhatsApp.",
+        heroCta: "Vedi menu",
+        menuHeading: "Il Nostro Menu",
+        taxNote: "Prezzi in Lempira (L)",
+        locPill: "Posizione",
+        locTitle: "Faro del Gusto",
+        locAddress: "Indirizzo: Plaza Tracoma, Tegucigalpa, Honduras.",
+        locPhone: "Telefono e WhatsApp: +504 9712-7795",
+        locWaBtn: "Scrivi su WhatsApp",
+        locWaMsg: "Ciao Faro del Gusto, vorrei chiedere informazioni o effettuare un ordine.",
+        allCat: "Tutti",
+        optionLabel: "Formato / Opzione:",
+        extrasLabel: "Extra (si aggiungono al prezzo):",
+        addBtn: "Aggiungi all'ordine",
+        imgMissing: "Immagine in arrivo",
+        totalLabel: "Totale",
+        viewOrder: "Vedi ordine",
+        drawerTitle: "Il Tuo Ordine",
+        closeBtn: "Chiudi",
+        emptyCart: "Il carrello è vuoto.",
+        notesLabel: "Note aggiuntive:",
+        notesPlaceholder: "Es. Bordo croccante, senza piccante...",
+        sendWa: "Invia su WhatsApp",
+        emptyAlert: "Aggiungi almeno un articolo prima di inviare su WhatsApp.",
+        itemWord: "articolo",
+        itemsWord: "articoli",
+        waIntro: "Ciao Faro del Gusto, vorrei effettuare questo ordine:",
+        waTotal: "Totale",
+        waNotes: "Note"
+      },
+      en: {
+        pageTitle: "Faro del Gusto | Pizzeria & Specials",
+        brandMain: "FARO DEL GUSTO",
+        brandSub: "PIZZERIA",
+        navHome: "Home",
+        navMenu: "Menu",
+        navLocation: "Location",
+        motto: "Handcrafted pizzas, holiday specials, and warm flavors — Plaza Tracoma.",
+        prompt: "Choose your language to switch the menu and continue:",
+        continueBtn: "Continue to menu",
+        changeLangBtn: "Change language",
+        cartTop: "Cart",
+        heroPill: "Pizzeria & Specials • Plaza Tracoma",
+        heroTitle: "Freshly baked pizzas & seasonal specials",
+        heroDesc: "Enjoy our signature pizzas, holiday specials, and house favorites. Build your order and send it via WhatsApp.",
+        heroCta: "View menu",
+        menuHeading: "Our Menu",
+        taxNote: "Prices in Lempiras (L)",
+        locPill: "Location",
+        locTitle: "Faro del Gusto",
+        locAddress: "Address: Plaza Tracoma, Tegucigalpa, Honduras.",
+        locPhone: "Phone & WhatsApp: +504 9712-7795",
+        locWaBtn: "Message on WhatsApp",
+        locWaMsg: "Hello Faro del Gusto, I would like to ask a question or place an order.",
+        allCat: "All",
+        optionLabel: "Size / Option:",
+        extrasLabel: "Add-ons (added to price):",
+        addBtn: "Add to order",
+        imgMissing: "Image coming soon",
+        totalLabel: "Total",
+        viewOrder: "View order",
+        drawerTitle: "Your Order",
+        closeBtn: "Close",
+        emptyCart: "Your cart is empty.",
+        notesLabel: "Additional notes:",
+        notesPlaceholder: "E.g. Crispy crust, no spice...",
+        sendWa: "Send via WhatsApp",
+        emptyAlert: "Please add at least one item before sending via WhatsApp.",
+        itemWord: "item",
+        itemsWord: "items",
+        waIntro: "Hello Faro del Gusto, I would like to place this order:",
+        waTotal: "Total",
+        waNotes: "Notes"
+      }
+    };
+
+    const MENU_DATA = [
+      {
+        id: "pizza-casa",
+        categoryKey: "PIZZAS",
+        catNames: { es: "Pizzas", it: "Pizze", en: "Pizzas" },
+        badge: { es: "Recomendado", it: "Consigliato", en: "Popular" },
+        price: 260,
+        image: "images/pizza-clasica.jpg",
+        name: {
+          es: "Pizza Especial de la Casa",
+          it: "Pizza Speciale della Casa",
+          en: "House Special Pizza"
+        },
+        desc: {
+          es: "Masa artesanal horneada al momento con salsa de tomate, queso fundido y selección de ingredientes.",
+          it: "Impasto artigianale sfornato al momento con salsa di pomodoro, formaggio fuso e selezione di ingredienti.",
+          en: "Freshly baked artisan crust with tomato sauce, melted cheese, and savory toppings."
+        },
+        options: [
+          { label: { es: "Mediana", it: "Media", en: "Medium" }, extraPrice: 0 },
+          { label: { es: "Grande", it: "Grande", en: "Large" }, extraPrice: 80 },
+          { label: { es: "Familiar", it: "Famiglia", en: "Family" }, extraPrice: 150 }
+        ],
+        extras: [
+          { label: { es: "Queso extra", it: "Formaggio extra", en: "Extra cheese" }, price: 45 },
+          { label: { es: "Pepperoni extra", it: "Salame piccante extra", en: "Extra pepperoni" }, price: 50 }
+        ]
+      },
+      {
+        id: "especial-navideno",
+        categoryKey: "HOLIDAY",
+        catNames: { es: "Especiales Navideños", it: "Specialità Natalizie", en: "Holiday Specials" },
+        badge: { es: "Temporada", it: "Stagionale", en: "Seasonal" },
+        price: 320,
+        image: "images/especial-navideno.jpg",
+        name: {
+          es: "Especial Navideño",
+          it: "Speciale Natalizio",
+          en: "Holiday Special"
+        },
+        desc: {
+          es: "Edición especial de temporada preparada en Faro del Gusto para compartir en estas fechas.",
+          it: "Edizione speciale di stagione preparata da Faro del Gusto da condividere durante le feste.",
+          en: "Seasonal holiday special crafted at Faro del Gusto for sharing."
+        },
+        options: [
+          { label: { es: "Personal / Mediana", it: "Media", en: "Medium" }, extraPrice: 0 },
+          { label: { es: "Grande", it: "Grande", en: "Large" }, extraPrice: 85 }
+        ],
+        extras: [
+          { label: { es: "Salsa de ajo", it: "Salsa all'aglio", en: "Garlic dip" }, price: 30 }
+        ]
+      }
+    ];
+
+    const welcomeScreen = document.getElementById("welcomeScreen");
+    const continueToMenuBtn = document.getElementById("continueToMenuBtn");
+    const changeLangScreenBtn = document.getElementById("changeLangScreenBtn");
+    const headerLangSelect = document.getElementById("headerLangSelect");
+    const filtersEl = document.getElementById("categoryFilters");
+    const gridEl = document.getElementById("menuGrid");
+    const cartDrawer = document.getElementById("cartDrawer");
+    const cartItemsContainer = document.getElementById("cartItemsContainer");
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      headerLangSelect.value = lang;
+
+      const t = UI_TEXT[lang];
+      document.title = t.pageTitle;
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+
+      const brandHtml = `${t.brandMain} <span>${t.brandSub}</span>`;
+      document.getElementById("welcomeBrand").innerHTML = brandHtml;
+      document.getElementById("headerBrand").innerHTML = brandHtml;
+
+      document.getElementById("navHome").textContent = t.navHome;
+      document.getElementById("navMenu").textContent = t.navMenu;
+      document.getElementById("navLocation").textContent = t.navLocation;
+
+      document.getElementById("welcomeMotto").textContent = t.motto;
+      document.getElementById("langPrompt").textContent = t.prompt;
+      continueToMenuBtn.textContent = t.continueBtn;
+      changeLangScreenBtn.textContent = t.changeLangBtn;
+      document.getElementById("cartLabelTop").textContent = t.cartTop;
+
+      document.getElementById("heroPill").textContent = t.heroPill;
+      document.getElementById("heroTitle").textContent = t.heroTitle;
+      document.getElementById("heroDesc").textContent = t.heroDesc;
+      document.getElementById("heroCta").textContent = t.heroCta;
+
+      document.getElementById("menuHeading").textContent = t.menuHeading;
+      document.getElementById("taxNote").textContent = t.taxNote;
+
+      document.getElementById("locPill").textContent = t.locPill;
+      document.getElementById("locTitle").textContent = t.locTitle;
+      document.getElementById("locAddressText").textContent = t.locAddress;
+      document.getElementById("locPhoneText").textContent = t.locPhone;
+      const locWaBtn = document.getElementById("locWaBtn");
+      locWaBtn.textContent = t.locWaBtn;
+      locWaBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t.locWaMsg)}`;
+
+      document.getElementById("totalLabel").textContent = t.totalLabel;
+      document.getElementById("openCartBottomBtn").textContent = t.viewOrder;
+      document.getElementById("drawerTitle").textContent = t.drawerTitle;
+      document.getElementById("closeCartBtn").textContent = t.closeBtn;
+      document.getElementById("notesLabel").textContent = t.notesLabel;
+      document.getElementById("orderNotes").placeholder = t.notesPlaceholder;
+      document.getElementById("drawerTotalLabel").textContent = `${t.totalLabel}:`;
+      document.getElementById("sendWhatsAppBtn").textContent = t.sendWa;
+
+      renderFilters();
+      renderMenu();
+      renderCart();
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.onclick = () => setLanguage(btn.dataset.lang);
+    });
+
+    headerLangSelect.onchange = (e) => setLanguage(e.target.value);
+
+    continueToMenuBtn.onclick = () => {
+      welcomeScreen.classList.add("hidden");
+    };
+
+    changeLangScreenBtn.onclick = () => {
+      welcomeScreen.classList.remove("hidden");
+    };
+
+    function renderFilters() {
+      const t = UI_TEXT[currentLang];
+      const catMap = new Map();
+      catMap.set("ALL", t.allCat);
+
+      MENU_DATA.forEach((item) => {
+        if (!catMap.has(item.categoryKey)) {
+          catMap.set(item.categoryKey, item.catNames[currentLang]);
+        }
+      });
+
+      filtersEl.innerHTML = "";
+      catMap.forEach((label, key) => {
+        const btn = document.createElement("button");
+        btn.className = `filter-btn ${key === activeCategory ? "active" : ""}`;
+        btn.textContent = label;
+        btn.onclick = () => {
+          activeCategory = key;
+          renderFilters();
+          renderMenu();
+        };
+        filtersEl.appendChild(btn);
+      });
+    }
+
+    function computeCardUnitPrice(item) {
+      const optSelect = document.getElementById(`opt-${item.id}`);
+      const optExtra = optSelect ? Number(optSelect.value) : 0;
+
+      let addonsSum = 0;
+      if (item.extras) {
+        item.extras.forEach((ex, idx) => {
+          const chk = document.getElementById(`ext-${item.id}-${idx}`);
+          if (chk && chk.checked) addonsSum += ex.price;
+        });
+      }
+      return item.price + optExtra + addonsSum;
+    }
+
+    function updateCardPriceDisplay(item) {
+      const el = document.getElementById(`price-${item.id}`);
+      if (el) el.textContent = `L ${computeCardUnitPrice(item)}`;
+    }
+
+    function renderMenu() {
+      const t = UI_TEXT[currentLang];
+      gridEl.innerHTML = "";
+
+      const list = activeCategory === "ALL"
+        ? MENU_DATA
+        : MENU_DATA.filter((i) => i.categoryKey === activeCategory);
+
+      list.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const badgeText = item.badge ? item.badge[currentLang] : "";
+        const badgeHtml = badgeText ? `<span class="badge">${badgeText}</span>` : "";
+
+        const optionsHtml = item.options
+          ? `<div class="option-group">
+               <label for="opt-${item.id}" style="color:var(--muted); font-weight:600;">${t.optionLabel}</label>
+               <select id="opt-${item.id}">
+                 ${item.options.map((o) => {
+                   const optText = o.label[currentLang];
+                   const diff = o.extraPrice > 0
+                     ? ` (+L ${o.extraPrice})`
+                     : o.extraPrice < 0
+                       ? ` (-L ${Math.abs(o.extraPrice)})`
+                       : "";
+                   return `<option value="${o.extraPrice}" data-label="${optText}">${optText}${diff}</option>`;
+                 }).join("")}
+               </select>
+             </div>`
+          : "";
+
+        const extrasHtml = item.extras
+          ? `<div class="option-group">
+               <span style="color:var(--muted); font-weight:600;">${t.extrasLabel}</span>
+               ${item.extras.map((ex, idx) => {
+                 const exLabel = ex.label[currentLang];
+                 return `
+                   <label class="addon-check">
+                     <span class="left">
+                       <input type="checkbox" id="ext-${item.id}-${idx}" data-price="${ex.price}" data-label="${exLabel}" />
+                       <span>${exLabel}</span>
+                     </span>
+                     <strong style="color:var(--gold);">+L ${ex.price}</strong>
+                   </label>
+                 `;
+               }).join("")}
+             </div>`
+          : "";
+
+        card.innerHTML = `
+          <div>
+            <div class="card-img-wrap">
+              ${badgeHtml}
+              <img src="${item.image}" alt="${item.name[currentLang]}" loading="lazy"
+                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="card-fallback" style="display:none;">${t.imgMissing}</div>
+            </div>
+            <div class="card-body">
+              <div class="card-top">
+                <h3 class="card-title">${item.name[currentLang]}</h3>
+                <span class="card-price" id="price-${item.id}">L ${item.price}</span>
+              </div>
+              <p class="card-desc">${item.desc[currentLang]}</p>
+              ${optionsHtml}
+              ${extrasHtml}
+            </div>
+          </div>
+          <div style="padding: 0 16px 16px;">
+            <button class="btn" style="width:100%;" id="add-${item.id}">${t.addBtn}</button>
+          </div>
+        `;
+
+        gridEl.appendChild(card);
+
+        const optSelect = document.getElementById(`opt-${item.id}`);
+        if (optSelect) {
+          optSelect.onchange = () => updateCardPriceDisplay(item);
+        }
+
+        if (item.extras) {
+          item.extras.forEach((_, idx) => {
+            const chk = document.getElementById(`ext-${item.id}-${idx}`);
+            if (chk) chk.onchange = () => updateCardPriceDisplay(item);
+          });
+        }
+
+        document.getElementById(`add-${item.id}`).onclick = () => {
+          const unitPrice = computeCardUnitPrice(item);
+          const selectedOptIndex = optSelect ? optSelect.selectedIndex : -1;
+          const selectedExtraIndices = [];
+
+          if (item.extras) {
+            item.extras.forEach((_, idx) => {
+              const chk = document.getElementById(`ext-${item.id}-${idx}`);
+              if (chk && chk.checked) selectedExtraIndices.push(idx);
+            });
+          }
+
+          const key = `${item.id}::opt=${selectedOptIndex}::ext=${selectedExtraIndices.join(",")}`;
+          const existing = cart.find((c) => c.key === key);
+
+          if (existing) {
+            existing.qty += 1;
+          } else {
+            cart.push({
+              key,
+              itemId: item.id,
+              optIndex: selectedOptIndex,
+              extraIndices: selectedExtraIndices,
+              unitPrice,
+              qty: 1
+            });
+          }
+
+          renderCart();
+        };
+      });
+    }
+
+    function formatCartDetails(menuItem, c) {
+      const parts = [];
+      if (c.optIndex >= 0 && menuItem.options && menuItem.options[c.optIndex]) {
+        parts.push(menuItem.options[c.optIndex].label[currentLang]);
+      }
+      if (c.extraIndices && c.extraIndices.length && menuItem.extras) {
+        c.extraIndices.forEach((idx) => {
+          const ex = menuItem.extras[idx];
+          if (ex) parts.push(`+${ex.label[currentLang]} (L ${ex.price})`);
+        });
+      }
+      return parts.join(", ");
+    }
+
+    function renderCart() {
+      const t = UI_TEXT[currentLang];
+      const totalQty = cart.reduce((sum, c) => sum + c.qty, 0);
+      const totalPrice = cart.reduce((sum, c) => sum + c.unitPrice * c.qty, 0);
+
+      document.getElementById("topCartCount").textContent = totalQty;
+      document.getElementById("barSummary").textContent = `${totalQty} ${totalQty === 1 ? t.itemWord : t.itemsWord}`;
+      document.getElementById("barTotal").textContent = totalPrice;
+      document.getElementById("drawerTotal").textContent = totalPrice;
+
+      if (cart.length === 0) {
+        cartItemsContainer.innerHTML = `<p style="color:var(--muted); font-size:0.92rem;">${t.emptyCart}</p>`;
+        return;
+      }
+
+      cartItemsContainer.innerHTML = "";
+      cart.forEach((c, idx) => {
+        const menuItem = MENU_DATA.find((m) => m.id === c.itemId);
+        const itemName = menuItem ? menuItem.name[currentLang] : c.itemId;
+        const details = menuItem ? formatCartDetails(menuItem, c) : "";
+
+        const row = document.createElement("div");
+        row.className = "cart-item";
+        row.innerHTML = `
+          <div>
+            <strong>${itemName}</strong>
+            ${details ? `<div style="font-size:0.8rem; color:var(--muted);">${details}</div>` : ""}
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="changeQty(${idx}, -1)">-</button>
+              <span>${c.qty}</span>
+              <button class="qty-btn" onclick="changeQty(${idx}, 1)">+</button>
+            </div>
+          </div>
+          <div style="font-weight:700; color:var(--gold); white-space:nowrap;">
+            L ${c.unitPrice * c.qty}
+          </div>
+        `;
+        cartItemsContainer.appendChild(row);
+      });
+    }
+
+    window.changeQty = function (index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) cart.splice(index, 1);
+      renderCart();
+    };
+
+    document.getElementById("openCartTopBtn").onclick = () => cartDrawer.classList.add("open");
+    document.getElementById("openCartBottomBtn").onclick = () => cartDrawer.classList.add("open");
+    document.getElementById("closeCartBtn").onclick = () => cartDrawer.classList.remove("open");
+    cartDrawer.onclick = (e) => {
+      if (e.target === cartDrawer) cartDrawer.classList.remove("open");
+    };
+
+    document.getElementById("sendWhatsAppBtn").onclick = () => {
+      const t = UI_TEXT[currentLang];
+      if (cart.length === 0) {
+        alert(t.emptyAlert);
+        return;
+      }
+
+      const notes = document.getElementById("orderNotes").value.trim();
+      const total = cart.reduce((sum, c) => sum + c.unitPrice * c.qty, 0);
+
+      const lines = cart.map((c) => {
+        const menuItem = MENU_DATA.find((m) => m.id === c.itemId);
+        const itemName = menuItem ? menuItem.name[currentLang] : c.itemId;
+        const details = menuItem ? formatCartDetails(menuItem, c) : "";
+        return `• ${c.qty}x ${itemName}${details ? ` [${details}]` : ""} = L ${c.unitPrice * c.qty}`;
+      });
+
+      const msg = [
+        t.waIntro,
+        ...lines,
+        `${t.waTotal}: L ${total}`,
+        notes ? `${t.waNotes}: ${notes}` : null
+      ].filter(Boolean).join("\n");
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      window.open(url, "_blank", "noopener");
+    };
+
+    setLanguage("es");
+  </script>
+</body>
+</html>
